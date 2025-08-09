@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ক্যালকুলেটর হাব - আপনার জীবনের সব হিসাব</title>
+    <meta name="description" content="সবচেয়ে আধুনিক ও দরকারি ক্যালকুলেটর হাব। বয়স ক্যালকুলেটর, কোটিপতি ক্যালকুলেটর এবং বিএমআই ক্যালকুলেটর ব্যবহার করে জীবনের দারুণ সব হিসাব করুন।">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+            --primary-color: #2575fc;
+            --secondary-color: #f0f4ff;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 25px 15px;
+        }
+
+        .main-container {
+            max-width: 650px;
+            margin: auto;
+        }
+        
+        header h1 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .calculator-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .card-header img {
+            width: 48px;
+            height: 48px;
+        }
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.8em;
+            color: var(--text-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 15px 20px;
+            background-color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 10px;
+        }
+        .result-box p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .result-box span {
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        #shareBtn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .ad-container {
+            margin: 30px 0;
+            width: 100%;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>আপনার জীবনের দারুণ সব হিসাব</h1>
+        </header>
+
+        <!-- বয়স ক্যালকুলেটর কার্ড -->
+        <section class="calculator-card">
+            <div class="card-header">
+                <img src="https://image.flaticon.com/icons/svg/2912/2912844.svg" alt="বয়স ক্যালকুলেটর লোগো">
+                <h2>বয়স ক্যালকুলেটর</h2>
+            </div>
+            <div class="input-group">
+                <label for="birthdate">আপনার জন্ম তারিখ দিন</label>
+                <input type="date" id="birthdate">
+            </div>
+            <button id="calculateAgeBtn">হিসাব করুন</button>
+            <div id="ageResult" class="result-box" style="display:none;"></div>
+        </section>
+        
+        <!-- প্রথম বিজ্ঞাপন -->
+        <div class="ad-container">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9330966811412352" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9330966811412352" data-ad-slot="7302159887" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <!-- কোটিপতি ক্যালকুলেটর কার্ড -->
+        <section class="calculator-card">
+            <div class="card-header">
+                <img src="https://image.flaticon.com/icons/svg/1041/1041872.svg" alt="কোটিপতি ক্যালকুলেটর লোগো">
+                <h2>কোটিপতি ক্যালকুলেটর</h2>
+            </div>
+            <div class="input-group">
+                <label for="income">আপনার আয়</label>
+                <input type="number" id="income" placeholder="যেমন: ১০০০">
+            </div>
+            <div class="input-group">
+                <label for="incomeType">আয়ের ধরন</label>
+                <select id="incomeType">
+                    <option value="daily">দৈনিক</option>
+                    <option value="monthly">মাসিক</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="target">আপনার লক্ষ্য (টাকায়)</label>
+                <input type="number" id="target" value="10000000">
+            </div>
+            <button id="calculateMillionaireBtn">কবে হবেন কোটিপতি?</button>
+            <div id="millionaireResult" class="result-box" style="display:none;"></div>
+        </section>
+
+        <!-- দ্বিতীয় বিজ্ঞাপন -->
+        <div class="ad-container">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9330966811412352" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-9330966811412352" data-ad-slot="2907619304"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+        
+        <!-- BMI ক্যালকুলেটর কার্ড -->
+        <section class="calculator-card">
+            <div class="card-header">
+                <img src="https://image.flaticon.com/icons/svg/2966/2966488.svg" alt="BMI ক্যালকুলেটর লোগো">
+                <h2>বিএমআই ক্যালকুলেটর</h2>
+            </div>
+            <div class="input-group">
+                <label for="height">উচ্চতা (সেন্টিমিটার)</label>
+                <input type="number" id="height" placeholder="যেমন: ১৭০">
+            </div>
+            <div class="input-group">
+                <label for="weight">ওজন (কেজি)</label>
+                <input type="number" id="weight" placeholder="যেমন: ৬৫">
+            </div>
+            <button id="calculateBmiBtn">স্বাস্থ্য পরীক্ষা করুন</button>
+            <div id="bmiResult" class="result-box" style="display:none;"></div>
+        </section>
+
+        <!-- তৃতীয় বিজ্ঞাপন -->
+        <div class="ad-container">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9330966811412352" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-ef+6k-30-ac+ty" data-ad-client="ca-pub-9330966811412352" data-ad-slot="9281455966"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Age Calculator Logic (Restored with full features) ---
+            document.getElementById('calculateAgeBtn').addEventListener('click', function() {
+                const birthdateString = document.getElementById('birthdate').value;
+                const resultDiv = document.getElementById('ageResult');
+                if (!birthdateString) { alert('দয়া করে জন্ম তারিখ দিন।'); return; }
+
+                const birthDate = new Date(birthdateString);
+                const today = new Date();
+                if (birthDate > today) { alert('ভবিষ্যতের তারিখ দেওয়া যাবে না।'); return; }
+
+                let ageYears = today.getFullYear() - birthDate.getFullYear();
+                let ageMonths = today.getMonth() - birthDate.getMonth();
+                let ageDays = today.getDate() - birthDate.getDate();
+
+                if (ageDays < 0) { ageMonths--; ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+                if (ageMonths < 0) { ageYears--; ageMonths += 12; }
+
+                const daysOfWeek = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+                const birthDayOfWeek = daysOfWeek[birthDate.getDay()];
+                
+                const day = birthDate.getDate();
+                const month = birthDate.getMonth() + 1;
+                let zodiacSign = '';
+                if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) zodiacSign = 'কুম্ভ (Aquarius)';
+                else if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) zodiacSign = 'মীন (Pisces)';
+                else if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) zodiacSign = 'মেষ (Aries)';
+                else if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) zodiacSign = 'বৃষ (Taurus)';
+                else if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) zodiacSign = 'মিথুন (Gemini)';
+                else if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) zodiacSign = 'কর্কট (Cancer)';
+                else if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) zodiacSign = 'সিংহ (Leo)';
+                else if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) zodiacSign = 'কন্যা (Virgo)';
+                else if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) zodiacSign = 'তুলা (Libra)';
+                else if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) zodiacSign = 'বৃশ্চিক (Scorpio)';
+                else if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) zodiacSign = 'ধনু (Sagittarius)';
+                else zodiacSign = 'মকর (Capricorn)';
+                
+                const shareText = `বাহ! আমার বয়স ${ageYears} বছর, ${ageMonths} মাস। আমি একজন ${zodiacSign} রাশির জাতক এবং আমার জন্ম হয়েছিল এক ${birthDayOfWeek}। আপনিও আপনার বয়স ও রাশি জানুন এই মজার ওয়েবসাইট থেকে!`;
+                const shareUrl = "https://wa.me/?text=" + encodeURIComponent(shareText + "\n\nওয়েবসাইট: " + "আপনার ওয়েবসাইটের লিংক দিন");
+
+                resultDiv.innerHTML = `
+                    <p>আপনার বয়স: <span>${ageYears}</span> বছর, <span>${ageMonths}</span> মাস, <span>${ageDays}</span> দিন।</p>
+                    <p>আপনি জন্মেছিলেন এক <span>${birthDayOfWeek}</span>।</p>
+                    <p>আপনার রাশি হলো: <span>${zodiacSign}</span>।</p>
+                    <a href="${shareUrl}" id="shareBtn" target="_blank">WhatsApp এ শেয়ার করুন</a>`;
+                resultDiv.style.display = 'block';
+            });
+
+            // --- Millionaire Calculator Logic ---
+            document.getElementById('calculateMillionaireBtn').addEventListener('click', function() {
+                const income = parseFloat(document.getElementById('income').value);
+                const incomeType = document.getElementById('incomeType').value;
+                const target = parseFloat(document.getElementById('target').value);
+                const resultDiv = document.getElementById('millionaireResult');
+
+                if (isNaN(income) || isNaN(target) || income <= 0) { alert('সঠিক আয় এবং লক্ষ্যমাত্রা দিন।'); return; }
+                
+                const dailyIncome = (incomeType === 'monthly') ? income / 30 : income;
+                const daysNeeded = Math.ceil(target / dailyIncome);
+
+                const years = Math.floor(daysNeeded / 365);
+                const remainingDays = daysNeeded % 365;
+                const months = Math.floor(remainingDays / 30);
+                const days = remainingDays % 30;
+
+                resultDiv.innerHTML = `<p>আপনার <span>${target.toLocaleString('bn-BD')}</span> টাকার মালিক হতে সময় লাগবে প্রায়:</p>
+                    <p><span>${years}</span> বছর, <span>${months}</span> মাস, এবং <span>${days}</span> দিন।</p>`;
+                resultDiv.style.display = 'block';
+            });
+
+            // --- BMI Calculator Logic ---
+            document.getElementById('calculateBmiBtn').addEventListener('click', function() {
+                const height = parseFloat(document.getElementById('height').value);
+                const weight = parseFloat(document.getElementById('weight').value);
+                const resultDiv = document.getElementById('bmiResult');
+
+                if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) { alert('সঠিক উচ্চতা এবং ওজন দিন।'); return; }
+
+                const heightInMeters = height / 100;
+                const bmi = weight / (heightInMeters * heightInMeters);
+                let category = '';
+                if (bmi < 18.5) category = 'কম ওজন (Underweight)';
+                else if (bmi >= 18.5 && bmi < 25) category = 'স্বাভাবিক (Normal)';
+                else if (bmi >= 25 && bmi < 30) category = 'অতিরিক্ত ওজন (Overweight)';
+                else category = 'স্থূলতা (Obesity)';
+
+                resultDiv.innerHTML = `<p>আপনার বিএমআই হলো: <span>${bmi.toFixed(2)}</span></p>
+                    <p>আপনার স্বাস্থ্যের অবস্থা: <span>${category}</span></p>`;
+                resultDiv.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
